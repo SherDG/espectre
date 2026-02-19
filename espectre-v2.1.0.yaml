@@ -1,0 +1,38 @@
+substitutions:
+  name: "espectre"
+
+esphome:
+  name: ${name}
+
+external_components:
+  - source: github://francescopace/espectre@2.1.0
+    components: [ espectre ]
+    refresh: 0s
+
+logger:
+  level: VERBOSE
+  baud_rate: 115200
+
+api:
+
+ota:
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: ESP32S3
+  framework:
+    type: arduino
+
+wifi:
+  ap:
+    ssid: "Espectre-Setup"
+    password: ""
+
+captive_portal:
+
+espectre:
+
+output:
+  - platform: gpio
+    id: power_led
+    pin: GPIO15
