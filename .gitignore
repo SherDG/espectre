@@ -54,3 +54,6 @@ espectre-security.yaml
 docs/documentation/
 docs/_pagefind/
 docs/sitemap.xml
+
+sandbox/
+test-minimal.yml

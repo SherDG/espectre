@@ -132,12 +132,13 @@ docker run --rm -v "${PWD}":/config -it esphome/esphome compile espectre-securit
 PORT=$(ls /dev/cu.usbmodem* | head -n 1)
 echo "Використовується порт: $PORT"
 
-# Очистити flash
+# Очистити flash - only if  frameworktype was chenged, e.g. framework: type: esp-idf from arduino
 python3 -m esptool --chip esp32s3 --port $PORT erase_flash
 
 # Завантажити прошивку
-python3 -m esptool --chip esp32s3 --port $PORT --baud 460800 \
-  write_flash -z 0x0 .esphome/build/espectre-security/.pioenvs/espectre-security/firmware.factory.bin
+python3 -m esptool --chip esp32s3 --port $PORT --baud 460800   write_flash -z 0x0 .esphome/build/espectre-telegram-final/.pioenvs/espectre-telegram-final/firmware.factory.bin
+
+python3 -m esptool --chip esp32s3 --port $PORT --baud 460800   write_flash -z 0x0 .esphome/build/test-minimal/.pioenvs/test-minimal/firmware.factory.bin
 ```
 
 ---
@@ -169,6 +170,8 @@ python3 -m esptool --chip esp32s3 --port $PORT --baud 460800 \
 # Дивитись логи
 python3 -m serial.tools.miniterm $PORT 115200
 ```
+
+Exit CTRL+]
 
 **Має з'явитись:**
 

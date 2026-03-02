@@ -1,0 +1,52 @@
+substitutions:
+  name: "test-minimal"
+  telegram_bot_token: "TOKER_HERE"
+  telegram_chat_id: "ID_HERE"
+
+esphome:
+  name: ${name}
+
+logger:
+
+ota:
+  - platform: esphome
+
+esp32:
+  variant: ESP32S3
+  framework:
+    type: esp-idf
+
+psram:
+  mode: quad
+  speed: 80MHz
+
+wifi:
+  ssid: "Xiaomi_2861"
+  password: "Sherstiuk"
+  ap:
+    ssid: "ESPectre Fallback"
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/francescopace/espectre
+      ref: main
+    components: [espectre]
+    refresh: always
+
+espectre:
+  id: espectre_csi
+  motion_sensor:
+    name: "Motion"
+    id: motion_sensor
+    on_press:
+      - http_request.post:
+          url: "https://api.telegram.org/bot${telegram_bot_token}/sendMessage"
+          request_headers:
+            Content-Type: application/json
+          body: !lambda |-
+            return "{\"chat_id\":\"${telegram_chat_id}\",\"text\":\"🚨 Рух виявлено!\"}";
+
+http_request:
+  timeout: 10s
+  verify_ssl: false
