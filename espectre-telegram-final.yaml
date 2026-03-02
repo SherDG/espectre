@@ -1,12 +1,20 @@
 substitutions:
   name: "test-minimal"
-  telegram_bot_token: "TOKER_HERE"
-  telegram_chat_id: "ID_HERE"
+  telegram_bot_token: "5035254331:AAEWRwD42pe6pLK4_cGt7TYHwEjoXYJ12VU"
+  telegram_chat_id: "-372699089"
 
 esphome:
   name: ${name}
-
-logger:
+  on_boot:
+    priority: -100
+    then:
+      - delay: 10s
+      - http_request.post:
+          url: "https://api.telegram.org/bot${telegram_bot_token}/sendMessage"
+          request_headers:
+            Content-Type: application/json
+          body: !lambda |-
+            return "{\"chat_id\":\"${telegram_chat_id}\",\"text\":\"✅ Плата запустилась!\"}";
 
 ota:
   - platform: esphome
@@ -34,18 +42,22 @@ external_components:
     components: [espectre]
     refresh: always
 
+logger:
+  level: VERBOSE
+  baud_rate: 115200
+
 espectre:
   id: espectre_csi
   motion_sensor:
     name: "Motion"
     id: motion_sensor
-    on_press:
+    on_state:
       - http_request.post:
           url: "https://api.telegram.org/bot${telegram_bot_token}/sendMessage"
           request_headers:
             Content-Type: application/json
           body: !lambda |-
-            return "{\"chat_id\":\"${telegram_chat_id}\",\"text\":\"🚨 Рух виявлено!\"}";
+            return "{\"chat_id\":\"${telegram_chat_id}\",\"text\":\"🚨 Стан змінився!\"}";
 
 http_request:
   timeout: 10s

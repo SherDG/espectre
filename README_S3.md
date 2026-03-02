@@ -169,9 +169,11 @@ python3 -m esptool --chip esp32s3 --port $PORT --baud 460800   write_flash -z 0x
 ```bash
 # Дивитись логи
 python3 -m serial.tools.miniterm $PORT 115200
-```
-
 Exit CTRL+]
+OR
+brew install esphome
+esphome logs test-minimal.yml
+```
 
 **Має з'явитись:**
 
